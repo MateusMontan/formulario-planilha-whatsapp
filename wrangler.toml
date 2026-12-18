@@ -1,0 +1,17 @@
+name = "formulario-planilha-whatsapp"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Serve a pasta public/ (formulário) e manda /api/* para o Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Segredos (configure com `npx wrangler secret put NOME`):
+# GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY, GOOGLE_SHEET_ID,
+# WHATSAPP_TOKEN, WHATSAPP_PHONE_ID
+[vars]
+GOOGLE_SHEET_ABA = "Contatos"
+WHATSAPP_TEMPLATE = "confirmacao_contato"
+WHATSAPP_IDIOMA = "pt_BR"

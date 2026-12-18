@@ -1,0 +1,7 @@
+# Copie para .dev.vars (não vai para o git) e preencha para testar com serviços reais.
+# Sem estes valores, a API responde em modo demonstração.
+GOOGLE_CLIENT_EMAIL=robo@seu-projeto.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+GOOGLE_SHEET_ID=id-da-planilha
+WHATSAPP_TOKEN=token-permanente-do-usuario-de-sistema
+WHATSAPP_PHONE_ID=id-do-numero-no-whatsapp-business

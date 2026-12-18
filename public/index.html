@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fale conosco · Formulário → Planilha → WhatsApp (demonstração)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="aviso">Projeto de demonstração · empresa e dados fictícios</div>
+
+  <main class="pagina">
+    <section class="cartao">
+      <h1>Fale com a gente</h1>
+      <p class="sub">Deixe seus dados. Você recebe a confirmação no WhatsApp na hora e nossa equipe responde em seguida.</p>
+
+      <form id="form" novalidate>
+        <label>Nome
+          <input name="nome" autocomplete="name" required maxlength="100">
+          <small class="erro" data-erro="nome"></small>
+        </label>
+
+        <label>WhatsApp (com DDD)
+          <input name="telefone" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-8888" required>
+          <small class="erro" data-erro="telefone"></small>
+        </label>
+
+        <label><span>E-mail <span class="opcional">(opcional)</span></span>
+          <input name="email" type="email" autocomplete="email" maxlength="150">
+          <small class="erro" data-erro="email"></small>
+        </label>
+
+        <label><span>Como podemos ajudar? <span class="opcional">(opcional)</span></span>
+          <textarea name="mensagem" rows="3" maxlength="1000"></textarea>
+          <small class="erro" data-erro="mensagem"></small>
+        </label>
+
+        <!-- Campo armadilha para robôs: fica escondido para pessoas -->
+        <input name="site" class="armadilha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="check">
+          <input type="checkbox" name="aceite">
+          Autorizo receber a confirmação e o retorno pelo WhatsApp.
+        </label>
+        <small class="erro" data-erro="aceite"></small>
+
+        <button type="submit" id="enviar">Enviar</button>
+        <p id="geral" class="erro" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="cartao resultado" id="resultado" hidden>
+      <h2>Contato registrado</h2>
+      <p class="sub" id="nota"></p>
+
+      <h3>Nova linha na planilha</h3>
+      <div class="tabela">
+        <table>
+          <tbody id="linha"></tbody>
+        </table>
+      </div>
+
+      <h3>Mensagem enviada no WhatsApp</h3>
+      <div class="zap">
+        <div class="zap-topo">Empresa Exemplo <span>conta comercial</span></div>
+        <div class="bolha" id="bolha"></div>
+      </div>
+
+      <button type="button" id="novo" class="secundario">Enviar outro contato</button>
+    </section>
+  </main>
+
+  <footer>Exemplo de portfólio: formulário + Google Sheets + API oficial do WhatsApp, rodando no Cloudflare Workers.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
