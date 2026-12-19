@@ -6,6 +6,11 @@ Projeto de demonstração: a empresa e os dados são fictícios.
 
 ![Demonstração: formulário, linha gravada na planilha e mensagem no WhatsApp](prints/demo.png)
 
+## Proposta e documentação
+
+- [Slide de proposta (PDF)](propostas/slide-proposta.pdf): resumo de uma página para apresentar ao cliente.
+- [Documento "como funciona" (PDF)](propostas/documento-como-funciona.pdf): explicação detalhada do que o projeto faz, como funciona e o que o cliente precisa fornecer.
+
 ## Como funciona
 
 ```
