@@ -20,6 +20,7 @@ Formulário (public/)  ──POST /api/contatos──▶  Worker (src/index.ts)
 - **Sem bibliotecas no servidor:** a autenticação no Google (JWT de conta de serviço, RS256) é feita com a Web Crypto API.
 - **Validação dos dois lados:** celular brasileiro normalizado para o formato da API (`(31) 99999-8888` → `5531999998888`), e-mail, tamanho dos campos e autorização de contato (LGPD).
 - **Proteções:** campo armadilha contra robôs, limite de tamanho do envio e bloqueio de fórmulas na planilha (`=IMPORTXML(...)` é gravado como texto).
+- **Prévia ao vivo:** ao lado do formulário, uma planilha (colunas A a G, com a linha 4 destacada ao enviar) e um celular com a conversa do WhatsApp se preenchem enquanto a pessoa digita. Antes do envio fica claro que é só prévia e o status não diz "enviado". Um caminho Formulário → Planilha → WhatsApp acende a cada etapa, com texto de status para leitores de tela.
 - **Modo demonstração:** sem as chaves configuradas, a API responde mostrando o que seria gravado e enviado, sem chamar Google nem Meta. A página estática também funciona sozinha (GitHub Pages).
 
 ## Planilha

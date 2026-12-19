@@ -4,15 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fale conosco · Formulário → Planilha → WhatsApp (demonstração)</title>
+<meta name="description" content="Demonstração: o formulário grava o contato numa planilha e confirma pelo WhatsApp. Empresa e dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <div class="aviso">Projeto de demonstração · empresa e dados fictícios</div>
 
+  <header class="topo">
+    <h1>Fale com a gente</h1>
+    <p class="sub">Preencha o formulário e acompanhe a linha que vai para a planilha e a confirmação que chega no WhatsApp.</p>
+  </header>
+
+
   <main class="pagina">
-    <section class="cartao">
-      <h1>Fale com a gente</h1>
-      <p class="sub">Deixe seus dados. Você recebe a confirmação no WhatsApp na hora e nossa equipe responde em seguida.</p>
+    <!-- Caminho do dado: acende conforme o envio avança -->
+    <section class="caminho-bloco" aria-label="Caminho do contato">
+      <ol class="caminho" id="caminho">
+        <li data-passo="form" data-estado="ativo">
+          <span class="no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span class="rotulo">Formulário<small></small></span>
+        </li>
+        <li data-passo="planilha" data-estado="espera">
+          <span class="no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span>
+          <span class="rotulo">Planilha<small></small></span>
+        </li>
+        <li data-passo="zap" data-estado="espera">
+          <span class="no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+          <span class="rotulo">WhatsApp<small></small></span>
+        </li>
+      </ol>
+      <p class="progresso" id="progresso" role="status">Aguardando o envio do formulário.</p>
+    </section>
+
+    <section class="cartao form-cartao" aria-labelledby="t-form">
+      <h2 id="t-form">Seus dados</h2>
 
       <form id="form" novalidate>
         <label>Nome
@@ -49,24 +77,55 @@
       </form>
     </section>
 
-    <section class="cartao resultado" id="resultado" hidden>
-      <h2>Contato registrado</h2>
-      <p class="sub" id="nota"></p>
+    <section class="previa" id="resultado" aria-labelledby="t-previa">
+      <div class="previa-topo">
+        <h2 id="t-previa">Resultado</h2>
+        <span class="selo-previa" id="selo" data-modo="previa">Prévia · ainda não enviado</span>
+      </div>
+      <p class="nota" id="nota">Isto é só uma prévia: nada foi gravado nem enviado. Ela se preenche enquanto você digita.</p>
 
-      <h3>Nova linha na planilha</h3>
-      <div class="tabela">
-        <table>
-          <tbody id="linha"></tbody>
-        </table>
+      <div class="grade-bloco">
+        <p class="legenda">Planilha &quot;Contatos&quot;</p>
+        <div class="grade-rolagem" tabindex="0" role="region" aria-label="Planilha Contatos (role para os lados para ver todas as colunas)">
+          <table class="grade">
+            <thead>
+              <tr class="letras" aria-hidden="true"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+              <tr class="titulos"><th scope="row">1</th><th scope="col">Data/hora</th><th scope="col">Nome</th><th scope="col">Telefone</th><th scope="col">E-mail</th><th scope="col">Mensagem</th><th scope="col">Página de origem</th><th scope="col">Status WhatsApp</th></tr>
+            </thead>
+            <tbody>
+              <tr class="exemplo"><th scope="row">2</th><td>10/12/2026 09:14:02</td><td>Carlos Ribeiro</td><td>+55 (31) 98888-1111</td><td>—</td><td>Quero um orçamento</td><td>…/contato</td><td>Enviado (exemplo)</td></tr>
+              <tr class="exemplo"><th scope="row">3</th><td>11/12/2026 16:40:37</td><td>Marta Lima</td><td>+55 (21) 97777-2222</td><td>marta@exemplo.com</td><td>—</td><td>…/contato</td><td>Enviado (exemplo)</td></tr>
+              <tr class="nova" id="nova-linha" data-modo="previa">
+                <th scope="row">4</th>
+                <td data-col="data"><span class="vazio">no envio</span></td>
+                <td data-col="nome"><span class="vazio">nome</span></td>
+                <td data-col="telefone"><span class="vazio">telefone</span></td>
+                <td data-col="email"><span class="vazio">e-mail</span></td>
+                <td data-col="mensagem"><span class="vazio">mensagem</span></td>
+                <td data-col="origem"><span class="vazio">página</span></td>
+                <td data-col="status" class="status"><span class="vazio">aguardando envio</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rodape-grade">Linhas 2 e 3: exemplos fictícios. A linha 4 é a sua.</p>
       </div>
 
-      <h3>Mensagem enviada no WhatsApp</h3>
-      <div class="zap">
-        <div class="zap-topo">Empresa Exemplo <span>conta comercial</span></div>
-        <div class="bolha" id="bolha"></div>
+      <div class="celular-bloco">
+        <p class="legenda">Mensagem no WhatsApp do cliente</p>
+        <div class="celular" role="group" aria-label="Simulação de um celular com a conversa de WhatsApp">
+          <div class="barra-status" aria-hidden="true"><span id="hora-cel">9:41</span><span class="ilha"></span><span class="sinal">
+            <svg viewBox="0 0 24 12" width="22" height="11" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg></span></div>
+          <div class="zap-topo"><span class="avatar" aria-hidden="true">E</span><span><strong>Empresa Exemplo</strong><small id="zap-sub">conta comercial</small></span></div>
+          <div class="conversa" id="conversa">
+            <div class="bolha fantasma" id="bolha" data-modo="previa"></div>
+            <div class="digitando" id="digitando" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="rodape-grade" id="rodape-cel">Prévia da mensagem automática que o cliente recebe.</p>
       </div>
 
-      <button type="button" id="novo" class="secundario">Enviar outro contato</button>
+      <button type="button" id="novo" class="secundario" hidden>Enviar outro contato</button>
     </section>
   </main>
 
